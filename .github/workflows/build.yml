@@ -11,11 +11,12 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npx expo install @react-native-community/slider
       - run: npx expo prebuild -p ios --clean
       - name: Build Unsigned IPA
         run: |
           cd ios
-          xcodebuild -workspace *.xcworkspace -scheme * -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build -derivedDataPath build
+          xcodebuild -workspace DieuKhienLED.xcworkspace -scheme DieuKhienLED -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build -derivedDataPath build
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/*.app Payload/
           zip -r AppDieuKhienLED.ipa Payload
